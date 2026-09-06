@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.egg-info/
+out/
+/tmp/
+.DS_Store
+# never commit copyrighted textbook PDFs or converted output
+*.pdf
+*migaku/
