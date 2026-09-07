@@ -11,8 +11,12 @@ imported into Migaku Reader for sentence/card mining.
 
 ```bash
 uv sync
-uv run pdf2migaku "book.pdf" --language fr --mode textbook --debug --include-page-images --out out/
+uv run pdf2migaku "book.pdf" --language fr --mode textbook --format both --debug --include-page-images --out out/
 ```
+
+`--format` accepts `html` (default), `epub`, or `both`. The EPUB gets a
+navigable TOC (one entry per source page, titled by its first heading),
+EPUB 3 `<nav>` + legacy NCX, and embedded images — 14 textbook pages ≈ 5 MB.
 
 * `--mode auto` (default) classifies the PDF automatically (TEXT / SCANNED / MIXED).
   Scanned documents use the OCR ("textbook") pipeline with no switch needed.
@@ -67,4 +71,4 @@ Tests: `uv run python -m unittest discover -s tests`
 * Line-number artifacts inside scanned prose (`... diplo- 5 matiques ...`) are
   kept verbatim; repair is intentionally left to an optional future LLM pass
   (Milestone H).
-* EPUB output (Milestone I) is not implemented yet.
+
