@@ -6,4 +6,4 @@ out/
 .DS_Store
 # never commit copyrighted textbook PDFs or converted output
 *.pdf
-*migaku/
+*-migaku/
